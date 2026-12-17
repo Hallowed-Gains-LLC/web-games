@@ -81,25 +81,30 @@ any change to the points or the rules.**
 
 The types are meant as gentle ribbing among friends: every one is a real
 kind of person in an LCMS pew, and each "watch out" is the sort of thing a
-friend would say. A few facts the text leans on, in case they're questioned:
+friend would say. The quiz was reviewed claim by claim with the
+`lcms-theology` skill (Hallowed-Gains-LLC/claude-skills), which has the
+sources. The facts the text leans on:
 
-- **Weekly Communion:** the Apology (XXIV) says the Mass is celebrated
-  "every Lord's Day and on the other festivals."
-- **"Falsely accused of abolishing the Mass":** Augsburg Confession XXIV.
-- **Mary as ever-virgin and Mother of God:** the Smalcald Articles and the
-  Formula of Concord (SD VIII).
-- **The sign of the cross:** the Small Catechism's morning and evening
-  prayers.
-- **Page 15:** the Common Service in *The Lutheran Hymnal* (1941). Lutheran
-  Service Book's Divine Service Setting Three is its successor.
-- **Löhe:** sent pastors to America and helped found the Fort Wayne
-  seminary (1846).
-- **The Lutheran Hour:** has been on the air since 1930.
-- **Walther:** the last thesis of *Law and Gospel* is that the Gospel must
-  predominate.
-- **Article X of the Formula of Concord:** adiaphora and offense.
-- **The Variata:** Melanchthon's 1540 revision of the Augsburg Confession,
-  the reason for "Unaltered" in some church names.
+| Claim in the quiz | Source |
+|---|---|
+| Weekly Communion: the Mass is celebrated "every Lord's Day and on the other festivals" | Apology XXIV.1 ([bookofconcord.org](https://bookofconcord.org/defense/of-the-mass/)) |
+| "Falsely accused of abolishing the Mass" | Augsburg Confession XXIV ([bookofconcord.org](https://bookofconcord.org/augsburg-confession/of-the-mass/)) |
+| Mary honored as Mother of God and ever-virgin, never invoked | FC SD VIII.24, Smalcald Articles I.4, AC XXI ([bookofconcord.org](https://bookofconcord.org/solid-declaration/person-of-christ/)) |
+| The sign of the cross, morning and evening | the Small Catechism's daily prayers ([bookofconcord.org](https://bookofconcord.org/small-catechism/appendix-i/)) |
+| Page 15 = *The Lutheran Hymnal*'s Communion service; LSB Setting Three is its successor | [Hymnary, LSB p. 184](https://hymnary.org/hymn/LSB2006/184) |
+| "Speak with the pastor before communing" | CTCR, *Guidelines for … Communion Statements* (2014) |
+| St. Michael and Holy Cross are LSB festivals; St. Lucia a commemoration | [CPH on LSB's calendar](https://blog.cph.org/read/church-year/commemorations) |
+| Löhe helped found the Fort Wayne seminary (1846) | [ctsfw.edu](https://www.ctsfw.edu/?p=3262) |
+| The Lutheran Hour, on the air since 1930 | [lhm.org](https://www.lhm.org/the-lutheran-hour/history/) |
+| The LCMS Youth Gathering, about 20,000 people | [Reporter, 2025](https://reporter.lcms.org/2025/gathering-endure-in-christ/) |
+| Article X of the Formula: adiaphora and offense | [FC SD X](https://bookofconcord.org/solid-declaration/church-rites-adiaphora/) |
+| Walther's last thesis: the Gospel must predominate | *Law and Gospel*, Thesis XXV |
+| The Variata: Melanchthon's revised Augsburg Confession, why "Unaltered" appears in some church names | (history) |
 
-Hymn titles are given without numbers, so a hymnal edition can't make them
-wrong.
+- **Hymn titles** are given without numbers, so a hymnal edition can't
+  make them wrong.
+- **The icon** is the Luther rose, which is public domain, and not the
+  LCMS cross, which is a trademark. The start page says the quiz is not
+  affiliated with the Synod.
+- **No Scripture is quoted** beyond 1 Corinthians 14:40, in the King James
+  wording (public domain).

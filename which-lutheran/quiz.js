@@ -40,7 +40,7 @@ window.WKL = {
       q: 'A visiting Methodist couple wants to come to the Lord\'s Supper.',
       a: [
         { t: 'Lovingly explain close communion, and invite them to talk with the pastor.', d: 2 },
-        { t: 'The pastor greets them before the service, as the ancient church did with strangers at the altar.', s: 1.5, d: 1 },
+        { t: 'The pastor talks with them before the service, so the altar rail isn\'t where they find out.', s: 1.5, d: 1 },
         { t: 'You wince. It\'s the moment you worry a visitor won\'t come back.', m: 1.5, i: 0.5 },
         { t: 'If they believe Jesus is there, why not?', i: 2 },
       ],
@@ -156,7 +156,7 @@ window.WKL = {
     {
       q: 'The church calendar you\'d keep:',
       a: [
-        { t: 'Every feast and commemoration: St. Michael, St. Lucy, Holy Cross Day.', s: 2, w: 1 },
+        { t: 'Every feast and commemoration: St. Michael, Holy Cross Day, St. Lucia.', s: 2, w: 1 },
         { t: 'The historic one-year lectionary, with Reformation Day as a high feast.', d: 1.5, s: 0.5 },
         { t: 'Sermon series on what people are facing: marriage, money, anxiety.', m: 2, w: -1 },
         { t: 'Christmas, Easter and Mother\'s Day.', i: 0.5, m: 0.5, w: -0.5 },
@@ -167,7 +167,7 @@ window.WKL = {
       a: [
         { t: 'A Higher Things conference. Matins at 7 a.m.!', s: 1, d: 1, w: 1 },
         { t: 'Nowhere until they\'ve memorized the Small Catechism, Table of Duties included.', d: 2 },
-        { t: 'The National Youth Gathering: twenty thousand teens and a big stage.', m: 1.5, w: -1 },
+        { t: 'The LCMS Youth Gathering: twenty thousand teens and a big stage.', m: 1.5, w: -1 },
         { t: 'A week at Bible camp, with campfire devotions.', p: 1.5, w: -0.5 },
       ],
     },
