@@ -32,7 +32,7 @@ const og = page(`
     ${rose(330)}
     <div>
       <div style="font-size:74px;line-height:1.08;color:#1f3a64">What Kind of Lutheran Are You?</div>
-      <div style="font-size:34px;color:#75695a;margin-top:26px;font-style:italic">Twenty questions. Nineteen kinds of Missouri Synod Lutheran.</div>
+      <div style="font-size:34px;color:#75695a;margin-top:26px;font-style:italic">Twenty-six questions. Nineteen kinds of Missouri Synod Lutheran.</div>
     </div>
   </div>`, 1200, 630);
 

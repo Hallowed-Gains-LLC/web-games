@@ -104,7 +104,53 @@
     };
   }
 
-  const api = { RULES, score, typeFor, encode, decode };
+  /**
+   * Which of the taker's own answers best explain their result, so the
+   * result page can quote them ("You said…") instead of only describing a
+   * type. Returns up to [count] question indexes, strongest first.
+   *
+   * An answer counts toward a type by the points it gave that type's
+   * scales: its pole or poles (s, d, m), or p / i for the two specials;
+   * for the middle types, how evenly it spread over all three poles. For a
+   * high- or low-church type, worship points on the matching side add a
+   * little, so a "chanted liturgy" answer explains "high church".
+   */
+  function reasons(questions, picks, key, count = 3) {
+    const scales = scalesFor(key);
+    const scored = [];
+    questions.forEach((question, n) => {
+      const a = question.a[picks[n]];
+      if (!a) return;
+      let v;
+      if (scales.centre) {
+        const parts = POLES.map((k) => a[k] || 0);
+        v = Math.min(...parts) > 0 ? parts.reduce((x, y) => x + y, 0) : 0;
+      } else {
+        v = scales.keys.reduce((t, k) => t + (a[k] || 0), 0);
+      }
+      if (v > 0 && scales.high !== null) v += 0.25 * (a.w || 0) * (scales.high ? 1 : -1);
+      if (v > 0) scored.push([v, n]);
+    });
+    scored.sort((x, y) => y[0] - x[0] || x[1] - y[1]);
+    return scored.slice(0, count).map(([, n]) => n);
+  }
+
+  /** The scales a type is made of: {keys, centre, high (true/false/null)}. */
+  function scalesFor(key) {
+    if (key === 'pietist') return { keys: ['p'], centre: false, high: null };
+    if (key === 'philippist') return { keys: ['i'], centre: false, high: null };
+    for (const [pole, k] of Object.entries(EXTREMES)) if (k === key) return { keys: [pole], centre: false, high: null };
+    for (const [place, pair] of Object.entries(PLACES)) {
+      const i = pair.indexOf(key);
+      if (i < 0) continue;
+      return place === 'centre'
+        ? { keys: POLES, centre: true, high: i === 0 }
+        : { keys: place.split(''), centre: false, high: i === 0 };
+    }
+    throw new Error(`unknown type ${key}`);
+  }
+
+  const api = { RULES, score, typeFor, encode, decode, reasons };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.WKLScore = api;
 })(this);

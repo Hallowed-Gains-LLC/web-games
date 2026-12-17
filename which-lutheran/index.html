@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#1f3a64">
 <title>What Kind of Lutheran Are You?</title>
-<meta name="description" content="An affectionate twenty-question quiz for the Missouri Synod: are you an Evangelical Catholic, a Page 15 Lutheran, a Potluck Lutheran or a Philippist?">
+<meta name="description" content="An affectionate twenty-six-question quiz for the Missouri Synod: are you an Evangelical Catholic, a Page 15 Lutheran, a Potluck Lutheran or a Philippist?">
 <meta property="og:title" content="What Kind of Lutheran Are You?">
-<meta property="og:description" content="Twenty questions, nineteen kinds of Missouri Synod Lutheran. Find yours.">
+<meta property="og:description" content="Twenty-six questions, nineteen kinds of Missouri Synod Lutheran. Find yours.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://hallowedgains.com/games/which-lutheran/og.png">
 <link rel="icon" href="icon-192.png">
@@ -85,6 +85,13 @@
   .worship .bar i.them { background: var(--blue2); }
   .worship .ends { display: flex; justify-content: space-between; font-size: 13px; color: var(--muted); margin-top: 6px; }
   #rBody { font-size: 18px; }
+  .scores { text-align: center; color: var(--muted); font-size: 14px; margin: 10px 0 0; }
+  /* "What put you here": the taker's own answers behind the result */
+  .why { border-left: 3px solid var(--gold); padding: 2px 0 2px 14px; margin: 0 0 18px; }
+  .why h3 { font-size: 17px; margin: 0 0 6px; color: var(--blue); }
+  .why ul { list-style: none; padding: 0; margin: 0; }
+  .why li { margin: 0 0 10px; }
+  .why li small { display: block; color: var(--muted); font-size: 13px; }
   dl.facts { display: grid; grid-template-columns: max-content 1fr; gap: 6px 14px; margin: 18px 0; }
   dl.facts dt { color: var(--muted); font-size: 14px; padding-top: 2px; }
   dl.facts dd { margin: 0; }
@@ -121,7 +128,7 @@
   <section id="start" class="screen">
     <svg class="rose" viewBox="0 0 100 100" aria-hidden="true"><use href="#luther-rose"/></svg>
     <h1>What Kind of Lutheran Are You?</h1>
-    <p class="lede">Twenty questions for the Missouri Synod about altars, hymnals, potlucks and the Formula of Concord. About four minutes. Nineteen possible results, all of them Lutheran.</p>
+    <p class="lede">Twenty-six questions for the Missouri Synod about altars, chalices, hymnals, incense, potlucks and the Formula of Concord. About five minutes. Nineteen possible results, all of them Lutheran.</p>
     <div id="friend" class="friend" hidden></div>
     <button class="primary" id="begin">Begin</button>
     <button class="secondary" id="seeLast" hidden>See my last result</button>
@@ -149,13 +156,20 @@
         <div class="ends"><span>Praise band</span><span>Chanted liturgy</span></div>
       </div>
       <div class="legend" id="legend"></div>
+      <p class="scores" id="scores"></p>
     </div>
     <div id="compare" class="compare" hidden></div>
     <p id="rBody"></p>
+    <div id="why" class="why" hidden>
+      <h3>What put you here</h3>
+      <ul id="whyList"></ul>
+    </div>
     <dl class="facts">
       <dt>Natural habitat</dt><dd id="rHabitat"></dd>
       <dt>Your hymn</dt><dd id="rHymn"></dd>
       <dt>On your nightstand</dt><dd id="rRead"></dd>
+      <dt>Your Lutheran forebear</dt><dd id="rForebear"></dd>
+      <dt>Your coffee</dt><dd id="rCoffee"></dd>
       <dt>Watch out</dt><dd id="rWatch"></dd>
     </dl>
     <div class="actions">
@@ -199,6 +213,7 @@
   const S = window.WKLScore;
   const $ = (id) => document.getElementById(id);
   const SAVE_KEY = 'wkl_last';       // every game shares localStorage: keep the prefix
+  const PICKS_KEY = 'wkl_picks';     // the answers behind the last result, for "What put you here"
   const GAME_URL = 'https://hallowedgains.com/games/which-lutheran/';
 
   // Storage can throw (private windows, blocked site data); the quiz must
@@ -213,6 +228,7 @@
   let current = 0;
   let friend = null;    // a result from a share link, to compare against
   let mine = null;      // {key, shares, worship}
+  let minePicks = null; // the answers behind `mine`, when we have them (not for a shared link)
 
   // Answers are shown in a shuffled order, so nobody learns "the first one
   // is always the high-church one". Fixed for the whole run, so Back shows
@@ -253,8 +269,18 @@
     }
     const last = S.decode(store.get(SAVE_KEY), types);
     $('seeLast').hidden = !last;
-    $('seeLast').onclick = () => { mine = last; showResult(); };
+    $('seeLast').onclick = () => { mine = last; minePicks = savedPicks(); showResult(); };
     show('start');
+  }
+
+  /** The saved answers, if they still fit this quiz (it may have changed since). */
+  function savedPicks() {
+    try {
+      const p = JSON.parse(store.get(PICKS_KEY));
+      const fits = Array.isArray(p) && p.length === questions.length
+        && p.every((v, n) => Number.isInteger(v) && v >= 0 && v < questions[n].a.length);
+      return fits ? p : null;
+    } catch (e) { return null; }
   }
 
   $('begin').onclick = () => {
@@ -312,7 +338,9 @@
     const key = S.typeFor(result);
     const code = S.encode(key, result);
     store.set(SAVE_KEY, code);
+    store.set(PICKS_KEY, JSON.stringify(picks));
     mine = S.decode(code, types);
+    minePicks = picks.slice();
     showResult();
   }
 
@@ -358,6 +386,25 @@
     $('rHymn').textContent = `“${t.hymn}”`;
     $('rRead').textContent = t.read;
     $('rWatch').textContent = t.watch;
+    $('rForebear').textContent = t.forebear;
+    $('rCoffee').textContent = t.coffee;
+
+    // The numbers behind the dot and the bar, so the result can be checked
+    // against how you actually answered.
+    const pct = (v) => `${Math.round(v * 100)}%`;
+    $('scores').textContent = `You: Altar ${pct(mine.shares.s)} · Book of Concord ${pct(mine.shares.d)} · `
+      + `Mission Field ${pct(mine.shares.m)} · ${pct(mine.worship)} of the way to chanted liturgy`;
+
+    // Your own answers that weighed most toward this result.
+    const why = minePicks ? S.reasons(questions, minePicks, mine.key) : [];
+    $('why').hidden = why.length === 0;
+    $('whyList').innerHTML = '';
+    for (const n of why) {
+      const li = document.createElement('li');
+      li.append(Object.assign(document.createElement('small'), { textContent: questions[n].q }),
+                `“${questions[n].a[minePicks[n]].t}”`);
+      $('whyList').append(li);
+    }
 
     const people = [{ label: 'You', shares: mine.shares, worship: mine.worship, color: '#a3262a', cls: 'me' }];
     if (friend) people.push({ label: 'Your friend', shares: friend.shares, worship: friend.worship, color: '#2d5288', cls: 'them' });
@@ -429,7 +476,7 @@
     toast('Picture saved.');
   };
 
-  $('again').onclick = () => { history.replaceState(null, '', location.pathname); friend = null; $('friend').hidden = true; $('begin').click(); };
+  $('again').onclick = () => { history.replaceState(null, '', location.pathname); friend = null; minePicks = null; $('friend').hidden = true; $('begin').click(); };
 
   // -- the share picture (1080 × 1350, a portrait post) -------------------
   function wrap(ctx, text, x, y, maxWidth, lineHeight) {
