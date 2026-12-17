@@ -186,7 +186,7 @@ window.WKL = {
       q: 'The hymnal in your pew:',
       a: [
         { t: 'Lutheran Service Book, with the Matins and Vespers pages dog-eared.', s: 1, d: 0.5, w: 1 },
-        { t: 'The Lutheran Hymnal, on your nightstand at least. You\'ve made your peace with LSB. Mostly.', d: 1.5, w: 1 },
+        { t: 'The Lutheran Hymnal. The 1941 one. Page 15 is broken in, and nobody\'s in a hurry to change it.', d: 1.5, w: 1 },
         { t: 'There isn\'t one. The words are on the screen.', m: 1.5, w: -2 },
         { t: 'Whatever we sang growing up. You know them by heart anyway.', p: 1, s: 0.3, d: 0.3, m: 0.3 },
       ],
