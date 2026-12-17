@@ -13,6 +13,7 @@ anyone with the link can play.
 | [`lily/`](lily/) | Lily's games: Unicorn Quest and Walk Me Home | [/games/lily/](https://hallowedgains.com/games/lily/) |
 | [`moonflower/`](moonflower/) | Moonflower, a quiet merge garden for night feeds: one thumb, dim and warm, no timers | [/games/moonflower/](https://hallowedgains.com/games/moonflower/) |
 | [`pastor/`](pastor/) | What Does This Mean?, a cozy pixel-art church year (about half an hour) as the pastor of a small-town Lutheran church | [/games/pastor/](https://hallowedgains.com/games/pastor/) |
+| [`which-lutheran/`](which-lutheran/) | What Kind of Lutheran Are You?, a twenty-question quiz placing you among nineteen kinds of Missouri Synod Lutheran | [/games/which-lutheran/](https://hallowedgains.com/games/which-lutheran/) |
 
 Both were imported from their old repos (`brandonadamprice/first_trinity` and
 `brandonadamprice/lily`) with their full commit history.
