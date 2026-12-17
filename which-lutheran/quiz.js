@@ -28,6 +28,15 @@ window.WKL = {
       ],
     },
     {
+      q: 'The pastor chants, "The Lord be with you." You…',
+      a: [
+        { t: 'Chant right back, full voice, the way page 15 taught you.', s: 1.5, d: 0.5, w: 2 },
+        { t: 'Sing it, though you\'d be just as happy if he said it.', s: 0.5, d: 0.5, m: 0.5 },
+        { t: 'Wait. We\'re chanting now?', m: 1.5, w: -2 },
+        { t: 'Mouth the words. You never could find the note.', p: 0.5, i: 0.5, w: -0.5 },
+      ],
+    },
+    {
       q: 'How often should the Lord\'s Supper be offered?',
       a: [
         { t: 'Every Sunday and every feast day. It\'s why we gather.', s: 2, w: 1 },
@@ -48,10 +57,11 @@ window.WKL = {
     {
       q: 'Which book on your shelf has the most cracked spine?',
       a: [
-        { t: 'Walther, The Proper Distinction Between Law and Gospel.', d: 2 },
-        { t: 'Sasse, This Is My Body.', s: 2 },
-        { t: 'A well-thumbed guide to sharing your faith with neighbors.', m: 2 },
+        { t: 'The Bible. Tabs, coffee rings, and your confirmation verse underlined twice.', s: 0.5, d: 0.5, m: 0.5, p: 0.5 },
+        { t: 'The Book of Concord. Nobody has ever read the Formula this hard.', d: 2 },
+        { t: 'The Treasury of Daily Prayer, ribbons hanging out of every season.', s: 1.5, w: 0.5 },
         { t: 'Portals of Prayer, years of them, in a shoebox.', p: 2 },
+        { t: 'A paperback on sharing your faith with the neighbors.', m: 2 },
       ],
     },
     {
@@ -64,12 +74,22 @@ window.WKL = {
       ],
     },
     {
-      q: 'Your favorite thing the congregation sings:',
+      q: 'The music you want on a Sunday morning:',
       a: [
         { t: 'The chanted Psalm and the Introit of the day.', s: 1.5, w: 2 },
         { t: 'A Reformation chorale, every verse, organ going full.', d: 1.5, w: 1 },
         { t: 'The worship song everyone on the radio knows.', m: 1.5, w: -2 },
+        { t: 'A quiet hymn during Communion, so you can pray.', p: 1.5 },
+      ],
+    },
+    {
+      q: 'The hymn you\'d sing at the top of your lungs:',
+      a: [
+        { t: '"A Mighty Fortress Is Our God." Obviously. Every verse, every Reformation Day.', d: 1.5, s: 0.5, w: 0.5 },
+        { t: '"Let All Mortal Flesh Keep Silence," which you do not keep silent through.', s: 2, w: 1.5 },
+        { t: '"Lift High the Cross," marching out the door behind it.', m: 1.5, s: 0.5 },
         { t: '"How Great Thou Art," with your eyes closed.', p: 1.5, w: -0.5 },
+        { t: '"In Christ Alone," with the band.', m: 1, w: -2 },
       ],
     },
     {
@@ -79,6 +99,24 @@ window.WKL = {
         { t: 'Thoroughly Lutheran, right there in the Small Catechism. You should go more.', d: 1.5, s: 0.5 },
         { t: 'Sounds a bit Roman, doesn\'t it?', i: 1, m: 0.5, w: -0.5 },
         { t: 'You confess your sins to God in your own prayers each night.', p: 2 },
+      ],
+    },
+    {
+      q: 'Communion time. What does it look like at your church?',
+      a: [
+        { t: 'Kneeling at the rail, the common cup, the host placed on your tongue.', s: 2, w: 2 },
+        { t: 'Kneeling at the rail, with individual cups. The Synod approved them in 1944, and that settles it.', d: 1, s: 0.5, w: 0.5 },
+        { t: 'Standing, in a continuous line. It keeps the 10:30 on time.', m: 1.5, w: -1 },
+        { t: 'Whatever the usher signals. You follow the row in front of you.', s: 0.3, d: 0.3, m: 0.3, i: 0.5 },
+      ],
+    },
+    {
+      q: 'And in the chalice?',
+      a: [
+        { t: 'Wine. Real wine, every time.', s: 1, d: 1, w: 0.5 },
+        { t: 'Wine, with non-alcoholic wine in the middle ring of the tray for anyone who needs it.', d: 1, m: 0.5 },
+        { t: 'Port, because that\'s what the altar guild buys, and nobody is going to ask.', s: 0.3, d: 0.3, m: 0.3, i: 0.5 },
+        { t: 'Grape juice too, so nobody feels left out.', i: 1.5, m: 0.5, w: -0.5 },
       ],
     },
     {
@@ -111,16 +149,25 @@ window.WKL = {
     {
       q: 'Your ideal Wednesday night at church:',
       a: [
-        { t: 'Evening Prayer, with the incense going up during the Psalm.', s: 1.5, w: 2 },
+        { t: 'Vespers, with the Magnificat.', s: 1.5, w: 2 },
         { t: 'Adult Bible class on the Formula of Concord.', d: 2 },
         { t: 'Serving supper and running an English class for new neighbors.', m: 1.5, s: 0.5, w: -0.5 },
         { t: 'A small group praying in someone\'s living room.', p: 2, w: -0.5 },
       ],
     },
     {
+      q: 'Someone on the worship committee suggests incense for Evening Prayer.',
+      a: [
+        { t: '"Let my prayer be set forth before thee as incense." Psalm 141. Light it.', s: 2, w: 2 },
+        { t: 'It\'s an adiaphoron: fine, once the congregation has been taught why.', d: 1.5, s: 0.5, w: 0.5 },
+        { t: 'Half the choir has asthma. Maybe a candle.', s: 0.3, d: 0.3, m: 0.3, i: 0.5, w: -0.5 },
+        { t: 'The visitors would think they walked into the wrong church.', m: 1.5, w: -1.5 },
+      ],
+    },
+    {
       q: 'The Virgin Mary:',
       a: [
-        { t: 'Mother of God. You keep the Annunciation and sing the Magnificat at Vespers.', s: 2, w: 1 },
+        { t: 'Mother of God. You keep the Annunciation on March 25 and her feast on August 15.', s: 2, w: 1 },
         { t: 'Honored as the Confessions honor her, ever-virgin, Mother of God, but never prayed to.', d: 1.5, s: 0.5 },
         { t: 'A great example of faith, like Abraham or Ruth.', m: 1, p: 0.5 },
         { t: 'We talk about her at Christmas.', i: 0.5, m: 0.5, w: -0.5 },
@@ -138,8 +185,8 @@ window.WKL = {
     {
       q: 'The hymnal in your pew:',
       a: [
-        { t: 'Lutheran Service Book, with the Daily Office pages dog-eared.', s: 1, d: 0.5, w: 1 },
-        { t: 'The Lutheran Hymnal, on your nightstand at least. You\'ve made your peace with LSB. Mostly.', d: 1.5, w: 1 },
+        { t: 'Lutheran Service Book, with the Matins and Vespers pages dog-eared.', s: 1, d: 0.5, w: 1 },
+        { t: 'The Lutheran Hymnal. The 1941 one. Page 15 is broken in, and nobody\'s in a hurry to change it.', d: 1.5, w: 1 },
         { t: 'There isn\'t one. The words are on the screen.', m: 1.5, w: -2 },
         { t: 'Whatever we sang growing up. You know them by heart anyway.', p: 1, s: 0.3, d: 0.3, m: 0.3 },
       ],
@@ -160,6 +207,15 @@ window.WKL = {
         { t: 'The historic one-year lectionary, with Reformation Day as a high feast.', d: 1.5, s: 0.5 },
         { t: 'Sermon series on what people are facing: marriage, money, anxiety.', m: 2, w: -1 },
         { t: 'LSB\'s three-year lectionary: Series A, B and C, and the readings printed in the bulletin.', s: 0.5, d: 0.5, m: 0.5 },
+      ],
+    },
+    {
+      q: 'Confirmation, done right:',
+      a: [
+        { t: 'Two years of memory work and a public examination in front of the whole congregation.', d: 2, w: 0.5 },
+        { t: 'First Communion once they\'re instructed, even before confirmation, as some congregations now do.', s: 1.5, d: 0.5 },
+        { t: 'A retreat, a service project, and a mentor from the congregation.', m: 1.5, w: -0.5 },
+        { t: 'The confirmation verse they\'ll carry for the rest of their lives.', p: 1.5 },
       ],
     },
     {
@@ -215,15 +271,19 @@ window.WKL = {
       hymn: 'Let All Mortal Flesh Keep Silence',
       read: 'Hermann Sasse, This Is My Body',
       watch: 'Not every congregation needs a thurible by Easter. Start with chanting the Words of Institution.',
+      forebear: 'Martin Chemnitz, the "second Martin," who answered the Council of Trent out of the church fathers.',
+      coffee: 'A pour-over, made with liturgical precision.',
     },
     campusChapel: {
       name: 'Campus Chapel Lutheran', place: 'Altar · low church',
       tagline: 'Weekly Communion, folding chairs, Compline by candlelight.',
-      body: 'You want the Sacrament every week and the church year taken seriously, but you\'re happy with simple music in a plain room. The Lord\'s Supper doesn\'t need a pipe organ to be the Lord\'s Supper.',
+      body: 'The Sacrament and the church year sit near the center for you, but you\'re happy with simple music in a plain room. The Lord\'s Supper doesn\'t need a pipe organ to be the Lord\'s Supper.',
       habitat: 'A university chapel at 9 p.m., one guitar playing a hymn tune softly.',
       hymn: 'All Praise to Thee, My God, This Night',
       read: 'John Kleinig, Grace upon Grace',
       watch: 'Simple is good; sloppy isn\'t. Someone still has to wash the purificators.',
+      forebear: 'Philipp Nicolai, who wrote "Wake, Awake" and "O Morning Star" while praying his people through a plague.',
+      coffee: 'Whatever\'s in the urn at the student center, with powdered creamer.',
     },
     page15: {
       name: 'Page 15 Lutheran', place: 'Book of Concord · high church',
@@ -233,6 +293,8 @@ window.WKL = {
       hymn: 'Lord, Keep Us Steadfast in Your Word',
       read: 'Francis Pieper, Christian Dogmatics',
       watch: '"We\'ve never done it that way" is not in the Book of Concord. You checked.',
+      forebear: 'Francis Pieper, whose Christian Dogmatics your pastor still quotes.',
+      coffee: 'Folgers, black, from the same percolator since 1962.',
     },
     bibleClass: {
       name: 'Bible Class Lutheran', place: 'Book of Concord · low church',
@@ -242,6 +304,8 @@ window.WKL = {
       hymn: 'Thy Strong Word',
       read: 'Martin Luther, the Large Catechism',
       watch: 'Let someone else answer once in a while, even if they get it a little wrong. Especially then, and gently.',
+      forebear: 'Johann Gerhard, who systematized everything and still found time to write the Sacred Meditations.',
+      coffee: 'Drip coffee, refilled somewhere in the second half of Romans.',
     },
     lohe: {
       name: 'Löhe Lutheran', place: 'Mission Field · high church',
@@ -251,6 +315,8 @@ window.WKL = {
       hymn: 'Lift High the Cross',
       read: 'Wilhelm Löhe, Three Books about the Church',
       watch: 'Not everyone knows what a Gradual is yet. Explain it the way someone first explained it to you.',
+      forebear: 'Friedrich Wyneken, who rode the frontier looking for scattered Lutherans and wrote home begging for pastors.',
+      coffee: 'Campfire coffee in a tin cup. It\'s strong, and it travels.',
     },
     ablaze: {
       name: 'Ablaze! Lutheran', place: 'Mission Field · low church',
@@ -260,15 +326,19 @@ window.WKL = {
       hymn: 'Go, Tell It on the Mountain',
       read: 'The Acts of the Apostles, chapter 2, on repeat',
       watch: 'The newcomers might love the old hymns too. Ask them before you decide for them.',
+      forebear: 'Bartholomäus Ziegenbalg, who landed in India in 1706 and translated the New Testament into Tamil.',
+      coffee: 'An oat milk latte from the coffee cart in the narthex.',
     },
     gnesio: {
       name: 'Gnesio-Lutheran', place: 'Altar + Book of Concord · high church',
       tagline: 'The genuine article: the full liturgy and exact doctrine, no discount on either.',
-      body: '"Gnesio" means genuine, after the Lutherans who held the line after Luther died. You want the Sacrament every week and the doctrine exact, because to you they\'re the same thing: Christ giving himself, rightly confessed. You know what the Formula of Concord says about the Lord\'s Supper, and you\'d like everyone else to know too.',
+      body: '"Gnesio" means genuine, after the Lutherans who held the line after Luther died. The Sacrament and exact doctrine matter equally to you, because to you they\'re the same thing: Christ giving himself, rightly confessed. You know what the Formula of Concord says about the Lord\'s Supper, and you\'d like everyone else to know too.',
       habitat: 'A Higher Things conference, singing Matins at 7 a.m., cheerfully.',
       hymn: 'Dear Christians, One and All, Rejoice',
       read: 'The Formula of Concord, Solid Declaration',
       watch: 'You can win the argument about adiaphora and still lose the brother. Article X of the Formula says so too.',
+      forebear: 'Matthias Flacius, minus the part about original sin that the Formula of Concord rejected.',
+      coffee: 'Black. Unaltered.',
     },
     smallCatechism: {
       name: 'Small Catechism Lutheran', place: 'Altar + Book of Concord · low church',
@@ -278,6 +348,8 @@ window.WKL = {
       hymn: 'Our Father, Who from Heaven Above',
       read: 'The Small Catechism. Again. It\'s different every time.',
       watch: 'Not everyone memorized it at twelve. Some are learning it at sixty, and that\'s the best thing in the world.',
+      forebear: 'Martin Luther, who wrote the little book "as the head of the family should teach" it.',
+      coffee: 'Plain coffee. What does this mean? It means coffee.',
     },
     convention: {
       name: 'Convention Delegate', place: 'Book of Concord + Mission Field · high church',
@@ -287,6 +359,8 @@ window.WKL = {
       hymn: 'The Church\'s One Foundation',
       read: 'The Convention Workbook, every page',
       watch: 'Not every problem is solved by a resolution. Some are solved by a casserole.',
+      forebear: 'C. F. W. Walther, the Synod\'s first president, who could chair a meeting and preach Law and Gospel the same afternoon.',
+      coffee: 'Hotel conference coffee, three cups before the first ballot.',
     },
     lutheranHour: {
       name: 'Lutheran Hour Lutheran', place: 'Book of Concord + Mission Field · low church',
@@ -296,6 +370,8 @@ window.WKL = {
       hymn: 'Jesus Shall Reign',
       read: 'Lutheran Hour Ministries\' daily devotions',
       watch: 'The radio reaches the nations. You can reach the neighbor. Invite them to church.',
+      forebear: 'Walter A. Maier, the first voice of The Lutheran Hour.',
+      coffee: 'A thermos for the drive to church.',
     },
     mercy: {
       name: 'Mercy Lutheran', place: 'Altar + Mission Field · high church',
@@ -305,15 +381,19 @@ window.WKL = {
       hymn: 'Where Charity and Love Prevail',
       read: 'Matthew Harrison, Christ Have Mercy',
       watch: 'You can\'t fix everyone\'s week by Thursday. Rest is a gift too.',
+      forebear: 'Wilhelm Löhe, who founded a deaconess house at Neuendettelsau to care for the sick and the poor.',
+      coffee: 'Whatever\'s left in the pot after the food pantry, shared.',
     },
     frontPorch: {
       name: 'Front Porch Lutheran', place: 'Altar + Mission Field · low church',
       tagline: 'Word and Sacrament on Sunday, the neighbors over for supper on Tuesday.',
-      body: 'You\'d plant a church around a kitchen table if you could: Word and Sacrament at the center, but simple, close and hospitable. You want the Sacrament often and the visitors welcomed, and you see no conflict: welcome them to your table at home, and to a talk with the pastor before the altar.',
+      body: 'You\'d plant a church around a kitchen table if you could: Word and Sacrament at the center, but simple, close and hospitable. The Sacrament matters to you, and so do the visitors, and you see no conflict: welcome them to your table at home, and to a talk with the pastor before the altar.',
       habitat: 'A home Bible study on a Tuesday night, everyone bringing a chair.',
       hymn: 'Come, Thou Fount of Every Blessing',
       read: 'Harold Senkbeil, The Care of Souls',
       watch: 'Small and warm can quietly become a clique. Keep a chair empty.',
+      forebear: 'Paul Gerhardt, who wrote warm hymns for ordinary homes through the Thirty Years\' War.',
+      coffee: 'French press on the porch, with enough for the neighbors.',
     },
     decently: {
       name: 'Decently and in Order', place: 'The middle · high church',
@@ -323,6 +403,8 @@ window.WKL = {
       hymn: 'Now Thank We All Our God',
       read: 'Treasury of Daily Prayer',
       watch: 'Order serves the Gospel; it isn\'t the Gospel. You know that. Gently remind the altar guild.',
+      forebear: 'Johannes Bugenhagen, Luther\'s pastor, who wrote church orders for half of northern Germany.',
+      coffee: 'Two pots, regular and decaf, labeled.',
     },
     potluck: {
       name: 'Potluck Lutheran', place: 'The middle · low church',
@@ -332,6 +414,8 @@ window.WKL = {
       hymn: 'Blest Be the Tie That Binds',
       read: 'The church cookbook, 1987 edition (the one with Edna\'s bars)',
       watch: 'Being nice isn\'t always the same as being kind. Sometimes kindness tells a hard truth.',
+      forebear: 'Katharina von Bora, who ran the Black Cloister, fed a houseful every day and brewed the beer.',
+      coffee: 'Church-basement coffee from the hundred-cup percolator. Weak, hot and eternal.',
     },
     cryptoPapist: {
       name: 'Allegedly Crypto-Papist', place: 'Far toward the Altar',
@@ -341,6 +425,8 @@ window.WKL = {
       hymn: 'Ye Watchers and Ye Holy Ones',
       read: 'Arthur Carl Piepkorn\'s essays',
       watch: 'Your congregation may need a year between the first Sanctus bell and the second. Love is patient.',
+      forebear: 'Theodor Kliefoth, the Mecklenburg liturgist who wanted the whole historic liturgy back.',
+      coffee: 'Espresso. Italian, naturally.',
     },
     doctrinalReview: {
       name: 'Doctrinal Review Committee', place: 'Far toward the Book of Concord',
@@ -350,6 +436,8 @@ window.WKL = {
       hymn: 'Salvation unto Us Has Come',
       read: 'C. F. W. Walther, The Proper Distinction Between Law and Gospel',
       watch: 'Walther\'s last thesis is that the Gospel must predominate. Check your ratio.',
+      forebear: 'Abraham Calov, who wrote twelve volumes of dogmatics and opposed syncretism in every one of them.',
+      coffee: 'Black, no sugar, no unionism.',
     },
     purposeDriven: {
       name: 'Purpose-Driven Lutheran', place: 'Far toward the Mission Field',
@@ -359,6 +447,8 @@ window.WKL = {
       hymn: 'Shine, Jesus, Shine',
       read: 'Rick Warren, The Purpose Driven Church',
       watch: 'Some of what\'s nailed down is nailed down by the Confessions, not just by habit. The Sacrament isn\'t a program.',
+      forebear: 'Johann Hinrich Wichern, who started the Inner Mission to reach the unchurched, and invented the Advent wreath while he was at it.',
+      coffee: 'Nitro cold brew from the church café.',
     },
     pietist: {
       name: 'Pietist', place: 'Off the triangle: the warm heart',
@@ -368,6 +458,8 @@ window.WKL = {
       hymn: 'What a Friend We Have in Jesus',
       read: 'Johann Arndt, True Christianity',
       watch: 'Feelings come and go; the promises don\'t. Your Baptism holds when your heart doesn\'t.',
+      forebear: 'Philipp Jakob Spener, whose Pia Desideria asked for small groups and warmer hearts.',
+      coffee: 'Decaf, with a devotion and a prayer list.',
     },
     philippist: {
       name: 'Philippist', place: 'Off the triangle: the open hand',
@@ -377,6 +469,8 @@ window.WKL = {
       hymn: 'In Christ There Is No East or West',
       read: 'Philipp Melanchthon, Loci Communes',
       watch: 'Agreement that skips the hard questions doesn\'t last, and the altar is where a shared confession is shown, not just goodwill. Melanchthon\'s revised Augsburg Confession is why some churches put "Unaltered" in their names.',
+      forebear: 'Philipp Melanchthon, of course.',
+      coffee: 'A cappuccino with the Methodist pastor.',
     },
   },
 };

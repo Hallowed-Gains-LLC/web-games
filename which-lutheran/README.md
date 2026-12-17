@@ -1,9 +1,9 @@
 # What Kind of Lutheran Are You? 🌹
 
-*Twenty questions. Nineteen kinds of Missouri Synod Lutheran.*
+*Twenty-six questions. Nineteen kinds of Missouri Synod Lutheran.*
 
 An affectionate quiz for LCMS Lutherans: altars, hymnals, close communion,
-potlucks and the Formula of Concord. About four minutes, one question at a
+potlucks and the Formula of Concord. About five minutes, one question at a
 time, ending in a result you can send to a friend.
 
 🎮 **[hallowedgains.com/games/which-lutheran](https://hallowedgains.com/games/which-lutheran/)**
@@ -41,15 +41,20 @@ here are our own.
   percentages, so nothing is stored anywhere. Whoever opens it sees your
   result first, then gets both dots on one triangle when they finish.
   "Save picture" makes a 1080 × 1350 card for posting.
-- Answers are shown in a shuffled order. Keys 1–4 pick an answer, and
+- **The result shows its working.** Under the triangle are your actual
+  percentages and worship score. "What put you here" quotes up to three of
+  your own answers that weighed most toward your result (`reasons()` in
+  `score.js`). Each type also names a Lutheran forebear and a coffee.
+- Answers are shown in a shuffled order. Keys 1–5 pick an answer, and
   Backspace goes back.
-- The last result is kept in `localStorage` under `wkl_last`.
+- The last result is kept in `localStorage` under `wkl_last`, and its
+  answers under `wkl_picks` (dropped if the questions change).
 
 ## Files
 
 | File | What it is |
 |---|---|
-| `quiz.js` | Every word: the twenty questions with each answer's points, and the nineteen types (name, tagline, description, habitat, hymn, reading, "watch out"). |
+| `quiz.js` | Every word: the twenty-six questions (four or five answers each) with each answer's points, and the nineteen types (name, tagline, description, habitat, hymn, reading, Lutheran forebear, coffee, "watch out"). |
 | `score.js` | The scoring: sums, the type rules, and the share-link format. No DOM, so Node can test it. |
 | `index.html` | The page: start, questions, result, the triangle, the share card. |
 | `tools/check.cjs` | `node which-lutheran/tools/check.cjs`. It checks the data, that every type can be reached, how random answers spread over the types, and that share links round-trip. |
@@ -99,6 +104,12 @@ sources. The facts the text leans on:
 | The LCMS Youth Gathering, about 20,000 people | [Reporter, 2025](https://reporter.lcms.org/2025/gathering-endure-in-christ/) |
 | Article X of the Formula: adiaphora and offense | [FC SD X](https://bookofconcord.org/solid-declaration/church-rites-adiaphora/) |
 | Walther's last thesis: the Gospel must predominate | *Law and Gospel*, Thesis XXV |
+| Individual cups approved by the Synod in 1944; the common cup also used | CTCR, *Proper Administration of the Lord's Supper* (2025) ([PDF](https://files.lcms.org/dl/f/ctcr-report-with-letter-proper-administration-lords-supper)) |
+| Wine, with non-alcoholic wine accepted; grape juice opposed | same CTCR report; 2001 Res. 3-16 |
+| First Communion before confirmation is a congregation's decision | LCMS Youth Ministry study (1998) ([PDF](https://files.lcms.org/dl/f/0DBFB1C8-DE42-449F-AE54-5DDFE0E42F64)) |
+| Incense is an adiaphoron; Psalm 141:2 in the King James wording | FC SD X ([bookofconcord.org](https://bookofconcord.org/solid-declaration/church-rites-adiaphora/)) |
+| The Annunciation (March 25) and St. Mary, Mother of Our Lord (August 15) are LSB feasts | [CPH, LSB feasts and festivals](https://blog.cph.org/read/church-year/feasts-festivals) |
+| The forebears' one-liners (Chemnitz's *Examination of the Council of Trent*, Ziegenbalg in India in 1706, Löhe's deaconess house, Calov's twelve-volume *Systema*, Wichern's Inner Mission and Advent wreath, and the rest) | standard histories; the facts are deliberately the well-known ones |
 | The Variata: Melanchthon's revised Augsburg Confession, why "Unaltered" appears in some church names | Bente, *Historical Introductions* ([bookofconcord.org](https://bookofconcord.org/other-resources/historical-introductions/)) |
 
 - **Hymn titles** are given without numbers, so a hymnal edition can't

@@ -29,13 +29,14 @@ const fail = (msg) => { failed = true; console.error('FAIL:', msg); };
 const KEYS = new Set(['t', 's', 'd', 'm', 'w', 'p', 'i']);
 questions.forEach((q, n) => {
   if (!q.q) fail(`question ${n + 1} has no text`);
-  if (q.a.length !== 4) fail(`question ${n + 1} has ${q.a.length} answers`);
+  // Four or five answers: more crowds a phone screen and the 1–5 keys.
+  if (q.a.length < 4 || q.a.length > 5) fail(`question ${n + 1} has ${q.a.length} answers`);
   q.a.forEach((a, k) => {
     for (const key of Object.keys(a)) if (!KEYS.has(key)) fail(`question ${n + 1} answer ${k + 1}: unknown key ${key}`);
     if (!a.t) fail(`question ${n + 1} answer ${k + 1} has no text`);
   });
 });
-const FIELDS = ['name', 'place', 'tagline', 'body', 'habitat', 'hymn', 'read', 'watch'];
+const FIELDS = ['name', 'place', 'tagline', 'body', 'habitat', 'hymn', 'read', 'watch', 'forebear', 'coffee'];
 for (const [key, t] of Object.entries(types)) {
   for (const f of FIELDS) if (!t[f]) fail(`type ${key} has no ${f}`);
 }
@@ -43,7 +44,7 @@ for (const [key, t] of Object.entries(types)) {
 // -- 2. reachability ----------------------------------------------------
 let seed = 12345;
 const rand = () => ((seed = (seed * 1103515245 + 12345) % 2147483648) / 2147483648);
-const randomPicks = () => questions.map(() => Math.floor(rand() * 4));
+const randomPicks = () => questions.map((q) => Math.floor(rand() * q.a.length));
 const typeOf = (picks) => S.typeFor(S.score(questions, picks));
 
 // A hill-climb per type: change one answer at a time toward the type,
@@ -54,16 +55,18 @@ function find(target) {
     for (let step = 0; step < 400; step++) {
       if (typeOf(picks) === target) return picks;
       const n = Math.floor(rand() * questions.length);
-      picks[n] = Math.floor(rand() * 4);
+      picks[n] = Math.floor(rand() * questions[n].a.length);
     }
   }
   return null;
 }
-console.log('Reachability (one set of picks per type, answers numbered 1–4):');
+console.log('Reachability (one set of picks per type, answers numbered from 1):');
 for (const key of Object.keys(types)) {
   const picks = find(key);
-  if (!picks) fail(`type ${key} is unreachable`);
-  else console.log(`  ${key.padEnd(20)} ${picks.map((p) => p + 1).join('')}`);
+  if (!picks) { fail(`type ${key} is unreachable`); continue; }
+  console.log(`  ${key.padEnd(20)} ${picks.map((p) => p + 1).join('')}`);
+  // The result page quotes the answers behind a result; there must be some.
+  if (S.reasons(questions, picks, key).length === 0) fail(`no answers explain ${key} for ${picks.join('')}`);
 }
 
 // -- 3. spread ----------------------------------------------------------
