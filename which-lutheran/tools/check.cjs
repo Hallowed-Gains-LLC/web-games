@@ -77,8 +77,17 @@ for (const [key, c] of Object.entries(counts).sort((a, b) => b[1] - a[1])) {
   if (pct > 25) fail(`${key} takes ${pct.toFixed(1)}% of random results`);
 }
 
-// Someone who always picks the same pole lands at or beyond it.
-const always = (k) => questions.map((q) => q.a.reduce((best, a, i) => ((a[k] || 0) > (q.a[best][k] || 0) ? i : best), 0));
+// Someone who always picks the most of one scale lands at or beyond it.
+// Where a question has no answer on that scale, they take the most neutral
+// one (the fewest points on the other scales), as a person with that leaning would;
+// defaulting to the first answer instead piles up whatever it happens to
+// score.
+const others = (a, k) => ['s', 'd', 'm', 'p', 'i'].filter((x) => x !== k).reduce((t, x) => t + (a[x] || 0), 0);
+const always = (k) => questions.map((q) => {
+  const best = Math.max(...q.a.map((a) => a[k] || 0));
+  const pool = q.a.map((a, i) => i).filter((i) => (q.a[i][k] || 0) === best);
+  return pool.reduce((m, i) => (others(q.a[i], k) < others(q.a[m], k) ? i : m), pool[0]);
+});
 const expect = { s: ['cryptoPapist'], d: ['doctrinalReview'], m: ['purposeDriven'], p: ['pietist'], i: ['philippist'] };
 console.log('\nAlways picking the most of one scale:');
 for (const [k, want] of Object.entries(expect)) {

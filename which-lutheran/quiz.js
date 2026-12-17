@@ -31,7 +31,7 @@ window.WKL = {
       q: 'How often should the Lord\'s Supper be offered?',
       a: [
         { t: 'Every Sunday and every feast day. It\'s why we gather.', s: 2, w: 1 },
-        { t: 'Every Lord\'s Day, as the Apology to the Augsburg Confession says we do.', s: 1, d: 1.5 },
+        { t: 'Every Lord\'s Day, as the Apology of the Augsburg Confession says we do.', s: 1, d: 1.5 },
         { t: 'Every other week is fine. The sermon carries a lot of the weight.', m: 1.5, w: -1 },
         { t: 'However often helps people feel close to the Lord.', p: 1.5, i: 0.5 },
       ],
@@ -105,7 +105,7 @@ window.WKL = {
         { t: 'A sermon that mixes up Law and Gospel.', d: 2 },
         { t: 'A rushed, sloppy liturgy.', s: 1.5, w: 1 },
         { t: 'Empty pews, while half the town has never heard of us.', m: 2 },
-        { t: 'Christians who argue about doctrine and never seem to pray.', p: 2, w: -0.5 },
+        { t: 'Christians who argue about doctrine and never seem to pray.', p: 2, i: 0.5, w: -0.5 },
       ],
     },
     {
@@ -131,7 +131,7 @@ window.WKL = {
       a: [
         { t: 'Decline kindly. Shared worship means shared confession, and we don\'t share one.', d: 2 },
         { t: 'Run the food drive with them gladly; keep the altar separate.', d: 1, s: 1 },
-        { t: 'Great chance to be seen in town. Let\'s go.', m: 1.5, i: 0.5 },
+        { t: 'Skip the service, but be at the community supper afterward and meet everyone.', m: 1.5 },
         { t: 'Wonderful. We agree on so much.', i: 2 },
       ],
     },
@@ -139,7 +139,7 @@ window.WKL = {
       q: 'The hymnal in your pew:',
       a: [
         { t: 'Lutheran Service Book, with the Daily Office pages dog-eared.', s: 1, d: 0.5, w: 1 },
-        { t: 'The Lutheran Hymnal. You have made your peace with LSB. Mostly.', d: 1.5, w: 1 },
+        { t: 'The Lutheran Hymnal, on your nightstand at least. You\'ve made your peace with LSB. Mostly.', d: 1.5, w: 1 },
         { t: 'There isn\'t one. The words are on the screen.', m: 1.5, w: -2 },
         { t: 'Whatever we sang growing up. You know them by heart anyway.', p: 1, s: 0.3, d: 0.3, m: 0.3 },
       ],
@@ -159,7 +159,7 @@ window.WKL = {
         { t: 'Every feast and commemoration: St. Michael, Holy Cross Day, St. Lucia.', s: 2, w: 1 },
         { t: 'The historic one-year lectionary, with Reformation Day as a high feast.', d: 1.5, s: 0.5 },
         { t: 'Sermon series on what people are facing: marriage, money, anxiety.', m: 2, w: -1 },
-        { t: 'Christmas, Easter and Mother\'s Day.', i: 0.5, m: 0.5, w: -0.5 },
+        { t: 'LSB\'s three-year lectionary: Series A, B and C, and the readings printed in the bulletin.', s: 0.5, d: 0.5, m: 0.5 },
       ],
     },
     {
@@ -167,7 +167,7 @@ window.WKL = {
       a: [
         { t: 'A Higher Things conference. Matins at 7 a.m.!', s: 1, d: 1, w: 1 },
         { t: 'Nowhere until they\'ve memorized the Small Catechism, Table of Duties included.', d: 2 },
-        { t: 'The LCMS Youth Gathering: twenty thousand teens and a big stage.', m: 1.5, w: -1 },
+        { t: 'The LCMS Youth Gathering: twenty thousand Lutherans and a big stage.', m: 1.5, w: -1 },
         { t: 'A week at Bible camp, with campfire devotions.', p: 1.5, w: -0.5 },
       ],
     },
@@ -210,7 +210,7 @@ window.WKL = {
     evangelicalCatholic: {
       name: 'Evangelical Catholic', place: 'Altar · high church',
       tagline: 'The Mass is Lutheran, and you can quote the Apology to prove it.',
-      body: 'The Divine Service is the center of everything for you: Christ truly present on the altar, the church year kept in full, the historic liturgy prayed with care. You\'d say you aren\'t Roman, you\'re catholic: the Reformation was about keeping the catholic faith, not leaving it.',
+      body: 'The Divine Service is the center of everything for you: Christ\'s body and blood truly present in the Sacrament, the church year kept in full, the historic liturgy prayed with care. You\'d say you aren\'t Roman, you\'re catholic: the Reformation was about keeping the catholic faith, not leaving it.',
       habitat: 'The front pew on a weekday feast, within reach of the Sanctus bell.',
       hymn: 'Let All Mortal Flesh Keep Silence',
       read: 'Hermann Sasse, This Is My Body',
@@ -228,7 +228,7 @@ window.WKL = {
     page15: {
       name: 'Page 15 Lutheran', place: 'Book of Concord · high church',
       tagline: 'Your Lutheran Hymnal fell open to page 15 by itself in 1962.',
-      body: 'Pure doctrine, rightly taught, and the Common Service done the way it has always been done. You know where Pieper stands on just about everything, and you\'ve noticed that Setting Three in the new hymnal is page 15 with the thees kept in. Change has to prove itself. The faith doesn\'t.',
+      body: 'Pure doctrine, rightly taught, and the Common Service done the way it has always been done. You know where Pieper stands on just about everything, and you\'ve noticed that Setting Three in the new hymnal is page 15 with "Thee" changed to "You," and you still say "Thee" under your breath. Change has to prove itself. The faith doesn\'t.',
       habitat: 'The 8:00 service, which has always been the 8:00 service.',
       hymn: 'Lord, Keep Us Steadfast in Your Word',
       read: 'Francis Pieper, Christian Dogmatics',
@@ -291,7 +291,7 @@ window.WKL = {
     lutheranHour: {
       name: 'Lutheran Hour Lutheran', place: 'Book of Concord + Mission Field · low church',
       tagline: 'Bringing Christ to the nations, one radio sermon at a time.',
-      body: 'You want the Gospel clear and the Gospel shared. The Lutheran Hour has been doing exactly that on the radio since 1930, and that\'s your kind of church: sound teaching, plainly spoken, sent as far as it will go. Style doesn\'t worry you. Silence does.',
+      body: 'You want the Gospel clear and the Gospel shared. The Lutheran Hour has been doing exactly that since it first went on the air in 1930, and that\'s your kind of church: sound teaching, plainly spoken, sent as far as it will go. Style doesn\'t worry you. Silence does.',
       habitat: 'The car on Sunday morning, radio on, on the way to church.',
       hymn: 'Jesus Shall Reign',
       read: 'Lutheran Hour Ministries\' daily devotions',
@@ -308,8 +308,8 @@ window.WKL = {
     },
     frontPorch: {
       name: 'Front Porch Lutheran', place: 'Altar + Mission Field · low church',
-      tagline: 'Bread, wine, and the neighbors over for supper.',
-      body: 'You\'d plant a church around a kitchen table if you could: Word and Sacrament at the center, but simple, close and hospitable. You want the Sacrament often and the visitors welcomed, and you\'re not sure why those are supposed to pull in different directions.',
+      tagline: 'Word and Sacrament on Sunday, the neighbors over for supper on Tuesday.',
+      body: 'You\'d plant a church around a kitchen table if you could: Word and Sacrament at the center, but simple, close and hospitable. You want the Sacrament often and the visitors welcomed, and you see no conflict: welcome them to your table at home, and to a talk with the pastor before the altar.',
       habitat: 'A home Bible study on a Tuesday night, everyone bringing a chair.',
       hymn: 'Come, Thou Fount of Every Blessing',
       read: 'Harold Senkbeil, The Care of Souls',
@@ -376,7 +376,7 @@ window.WKL = {
       habitat: 'The joint Thanksgiving Eve service, chatting with the Methodist pastor.',
       hymn: 'In Christ There Is No East or West',
       read: 'Philipp Melanchthon, Loci Communes',
-      watch: 'Agreement that skips the hard questions doesn\'t last. Melanchthon\'s revised Augsburg Confession is why some churches put "Unaltered" in their names.',
+      watch: 'Agreement that skips the hard questions doesn\'t last, and the altar is where a shared confession is shown, not just goodwill. Melanchthon\'s revised Augsburg Confession is why some churches put "Unaltered" in their names.',
     },
   },
 };

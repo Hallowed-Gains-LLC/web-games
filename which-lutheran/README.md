@@ -89,17 +89,17 @@ sources. The facts the text leans on:
 |---|---|
 | Weekly Communion: the Mass is celebrated "every Lord's Day and on the other festivals" | Apology XXIV.1 ([bookofconcord.org](https://bookofconcord.org/defense/of-the-mass/)) |
 | "Falsely accused of abolishing the Mass" | Augsburg Confession XXIV ([bookofconcord.org](https://bookofconcord.org/augsburg-confession/of-the-mass/)) |
-| Mary honored as Mother of God and ever-virgin, never invoked | FC SD VIII.24, Smalcald Articles I.4, AC XXI ([bookofconcord.org](https://bookofconcord.org/solid-declaration/person-of-christ/)) |
+| Mary honored as Mother of God and ever-virgin, never invoked | FC SD VIII.24 ([bookofconcord.org](https://bookofconcord.org/solid-declaration/person-of-christ/)); Apology XXI.27 ([bookofconcord.org](https://bookofconcord.org/defense/of-the-invocation-of-saints/)) |
 | The sign of the cross, morning and evening | the Small Catechism's daily prayers ([bookofconcord.org](https://bookofconcord.org/small-catechism/appendix-i/)) |
-| Page 15 = *The Lutheran Hymnal*'s Communion service; LSB Setting Three is its successor | [Hymnary, LSB p. 184](https://hymnary.org/hymn/LSB2006/184) |
+| Page 15 = *The Lutheran Hymnal*'s Communion service; LSB Setting Three is its successor, with "Thee" changed to "You" | [Hymnary, LSB p. 184](https://hymnary.org/hymn/LSB2006/184) |
 | "Speak with the pastor before communing" | CTCR, *Guidelines for … Communion Statements* (2014) |
-| St. Michael and Holy Cross are LSB festivals; St. Lucia a commemoration | [CPH on LSB's calendar](https://blog.cph.org/read/church-year/commemorations) |
+| St. Michael and Holy Cross are LSB festivals; St. Lucia a commemoration | CPH on LSB's [feasts and festivals](https://blog.cph.org/read/church-year/feasts-festivals) and [commemorations](https://blog.cph.org/read/church-year/commemorations) |
 | Löhe helped found the Fort Wayne seminary (1846) | [ctsfw.edu](https://www.ctsfw.edu/?p=3262) |
-| The Lutheran Hour, on the air since 1930 | [lhm.org](https://www.lhm.org/the-lutheran-hour/history/) |
+| The Lutheran Hour first aired in 1930 (with a pause in the Depression) | [lhm.org](https://www.lhm.org/the-lutheran-hour/history/) |
 | The LCMS Youth Gathering, about 20,000 people | [Reporter, 2025](https://reporter.lcms.org/2025/gathering-endure-in-christ/) |
 | Article X of the Formula: adiaphora and offense | [FC SD X](https://bookofconcord.org/solid-declaration/church-rites-adiaphora/) |
 | Walther's last thesis: the Gospel must predominate | *Law and Gospel*, Thesis XXV |
-| The Variata: Melanchthon's revised Augsburg Confession, why "Unaltered" appears in some church names | (history) |
+| The Variata: Melanchthon's revised Augsburg Confession, why "Unaltered" appears in some church names | Bente, *Historical Introductions* ([bookofconcord.org](https://bookofconcord.org/other-resources/historical-introductions/)) |
 
 - **Hymn titles** are given without numbers, so a hymnal edition can't
   make them wrong.
