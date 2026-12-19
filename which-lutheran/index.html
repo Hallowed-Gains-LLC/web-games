@@ -10,7 +10,8 @@
 <meta property="og:description" content="Twenty-six questions, nineteen kinds of Missouri Synod Lutheran. Find yours.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://hallowedgains.com/games/which-lutheran/og.png">
-<link rel="icon" href="icon-192.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <style>
   /* ============================================================
@@ -99,6 +100,8 @@
   .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 22px 0 8px; }
   .actions button { padding: 12px; border-radius: 10px; border: 1px solid var(--blue); background: #fff; color: var(--blue); font-weight: 600; }
   .actions button.main { background: var(--blue); color: #fff; }
+  .actions .facebook { grid-column: 1 / -1; display: block; text-align: center; text-decoration: none; padding: 12px; border-radius: 10px;
+    border: 1px solid var(--blue); background: #fff; color: var(--blue); font-weight: 600; }
   #toast { text-align: center; color: var(--blue2); min-height: 1.5em; font-size: 15px; }
   details.all { margin-top: 26px; border-top: 1px solid var(--line); padding-top: 14px; }
   details.all summary { cursor: pointer; color: var(--blue2); }
@@ -175,6 +178,8 @@
     <div class="actions">
       <button class="main" id="shareLink">Share link</button>
       <button id="shareCard">Save picture</button>
+      <!-- href is set in showResult(): Facebook's share dialog for this result's share page -->
+      <a class="facebook" id="shareFacebook" href="https://www.facebook.com/sharer/sharer.php" target="_blank" rel="noopener">Share on Facebook</a>
     </div>
     <p id="toast" aria-live="polite"></p>
     <button class="secondary" id="again">Take it again</button>
@@ -388,6 +393,7 @@
     $('rWatch').textContent = t.watch;
     $('rForebear').textContent = t.forebear;
     $('rCoffee').textContent = t.coffee;
+    $('shareFacebook').href = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(shareUrl())}`;
 
     // The numbers behind the dot and the bar, so the result can be checked
     // against how you actually answered.
@@ -442,11 +448,14 @@
     toast.timer = setTimeout(() => { $('toast').textContent = ''; }, 4000);
   }
 
-  // The link carries the result in the hash, so it works on this static
-  // site with nothing stored anywhere: key~altar~concord~mission~worship.
+  // The link goes to the result's own share page, r/<key>/ (made by
+  // tools/make-share-pages.cjs), so Facebook, Messages and WhatsApp preview
+  // the result, not the quiz. The percentages ride in ?r= with nothing
+  // stored anywhere (key~altar~concord~mission~worship), and that page
+  // hands them back to the quiz as #r=.
   function shareUrl() {
-    const base = location.protocol.startsWith('http') ? location.origin + location.pathname : GAME_URL;
-    return `${base}#r=${S.encode(mine.key, mine)}`;
+    const base = location.protocol.startsWith('http') ? location.origin + location.pathname.replace(/[^/]*$/, '') : GAME_URL;
+    return `${base}r/${mine.key}/?r=${S.encode(mine.key, mine)}`;
   }
 
   $('shareLink').onclick = async () => {

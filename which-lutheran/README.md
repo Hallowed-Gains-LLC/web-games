@@ -36,11 +36,21 @@ here are our own.
     warm heart) or **irenicism** (common ground with other churches). When one
     of those outweighs all three corners, you are a **Pietist** or a
     **Philippist**.
-- **Sharing.** "Share link" sends a link like
-  `…/which-lutheran/#r=page15~30~55~15~70`. That is the type and the
-  percentages, so nothing is stored anywhere. Whoever opens it sees your
-  result first, then gets both dots on one triangle when they finish.
-  "Save picture" makes a 1080 × 1350 card for posting.
+- **Sharing.** "Share link" and "Share on Facebook" both share a link like
+  `…/which-lutheran/r/page15/?r=page15~30~55~15~70`:
+  - **`r/page15/` is that result's own small page.** Its link-preview tags and
+    1200 × 630 card name the result, so Facebook, Messages and WhatsApp
+    preview "I'm a Page 15 Lutheran" instead of the generic quiz card. These
+    crawlers read the tags without running scripts, which is why every result
+    needs a real page. `tools/make-share-pages.cjs` writes all nineteen.
+  - **`?r=` is the type and the percentages**, so nothing is stored anywhere.
+    The page passes them to the quiz as `#r=…`. Whoever opens the link sees
+    your result first, then gets both dots on one triangle when they finish.
+    Old `#r=` links still work.
+  - **"Share on Facebook"** opens Facebook's share dialog (`sharer.php`) for
+    that link. Facebook no longer accepts preset text, so the card is what
+    carries the result.
+  - **"Save picture"** makes a 1080 × 1350 card for posting.
 - **The result shows its working.** Under the triangle are your actual
   percentages and worship score. "What put you here" quotes up to three of
   your own answers that weighed most toward your result (`reasons()` in
@@ -58,6 +68,8 @@ here are our own.
 | `score.js` | The scoring: sums, the type rules, and the share-link format. No DOM, so Node can test it. |
 | `index.html` | The page: start, questions, result, the triangle, the share card. |
 | `tools/check.cjs` | `node which-lutheran/tools/check.cjs`. It checks the data, that every type can be reached, how random answers spread over the types, and that share links round-trip. |
+| `tools/make-share-pages.cjs` | Writes `r/<key>/index.html` (preview tags, then a redirect into the quiz) and `r/<key>/og.png` for every type, from `quiz.js`. Re-run it after renaming a type or changing a tagline; `check.cjs` fails until you do. |
+| `r/` | The generated share pages. Don't edit by hand. |
 | `tools/make-images.cjs` | Draws `icon-192.png`, `icon-512.png` and `og.png` (the link preview) from the Luther rose in `index.html`, with Playwright. |
 
 ## Scoring
