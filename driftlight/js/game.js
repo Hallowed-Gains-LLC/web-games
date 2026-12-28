@@ -234,13 +234,17 @@
 
   /** Show a panel. mode: 'dim' (centred over a dimmed game) or 'low' (bottom, game visible). */
   function showPanel(html, mode, onClick) {
+    const heading = () => (panel.querySelector('h2') || {}).textContent;
+    const before = heading();
     panel.innerHTML = html; panelClick = onClick;
+    // A new panel starts at its top; the same one redrawn (a purchase) stays put.
+    if (!before || heading() !== before) overlay.scrollTop = 0;
     if (mode === 'dim') $('card').classList.remove('show');    // a realm's title card shouldn't show through
     overlay.className = mode;
     // Next frame, so the fade-in transition runs.
     requestAnimationFrame(() => panel.classList.add('show'));
   }
-  function hidePanel() { panel.classList.remove('show'); panel.innerHTML = ''; overlay.className = ''; panelClick = null; }
+  function hidePanel() { panel.classList.remove('show'); panel.innerHTML = ''; overlay.className = ''; overlay.scrollTop = 0; panelClick = null; }
 
   function setHud(on) {
     $('hud').hidden = !on; $('pulseBtn').hidden = !on; $('dashBtn').hidden = !on;

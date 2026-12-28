@@ -18,7 +18,7 @@ window.DL = {};
  * you can tell at a glance whether a change is live. Bump it with every
  * change to the game, and add a line to the changelog in the README.
  */
-DL.VERSION = '1.4';
+DL.VERSION = '1.4.1';
 
 DL.TUNE = {
   viewUnits: 720,        // world units across the screen's smaller side at zoom 1

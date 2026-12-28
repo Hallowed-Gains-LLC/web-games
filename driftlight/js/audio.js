@@ -24,7 +24,8 @@
   const hz = m => 440 * Math.pow(2, (m - 69) / 12);
 
   audio.init = function () {
-    if (ac) { if (ac.state === 'suspended') ac.resume(); return; }
+    // Not just 'suspended': iOS reports 'interrupted' after a call or an app switch.
+    if (ac) { if (ac.state !== 'running') ac.resume(); return; }
     const AC = window.AudioContext || window.webkitAudioContext;
     if (!AC) return;
     ac = new AC();
@@ -61,6 +62,14 @@
 
     if (audio.pending) { audio.setRealm(audio.pending[0], audio.pending[1]); audio.pending = null; }
   };
+
+  // Phones count the end of a touch, not its start, as permission to play sound.
+  window.addEventListener('pointerup', () => { if (ac && ac.state !== 'running' && !document.hidden) ac.resume(); });
+  // Silence the drones when the player switches apps or locks the phone.
+  document.addEventListener('visibilitychange', () => {
+    if (!ac) return;
+    if (document.hidden) ac.suspend(); else ac.resume();
+  });
 
   audio.setMuted = function (m) {
     audio.muted = m;

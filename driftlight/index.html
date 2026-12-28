@@ -31,7 +31,7 @@
 
   /* ---------- HUD ---------- */
   #hud {
-    position: fixed; top: max(14px, env(safe-area-inset-top)); left: 18px; right: 18px; z-index: 5;
+    position: fixed; top: max(14px, env(safe-area-inset-top)); left: max(18px, env(safe-area-inset-left)); right: max(18px, env(safe-area-inset-right)); z-index: 5;
     display: flex; align-items: flex-start; gap: 16px; pointer-events: none;
     text-shadow: 0 1px 8px rgba(0, 0, 0, .8);
   }
@@ -156,7 +156,8 @@
   /* ---------- Panels ---------- */
   #overlay {
     position: fixed; inset: 0; z-index: 10; display: flex; align-items: center; justify-content: center;
-    padding: 20px; overflow-y: auto; pointer-events: none; transition: background 1s;
+    padding: max(20px, env(safe-area-inset-top)) max(20px, env(safe-area-inset-right)) max(20px, env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left));
+    overflow-y: auto; overscroll-behavior: contain; pointer-events: none; transition: background 1s;
   }
   #overlay.dim { background: rgba(3, 4, 10, .62); pointer-events: auto; }
   #overlay.low { align-items: flex-end; padding-bottom: max(7vh, 30px); }
@@ -203,6 +204,28 @@
   #panel .rating { font-size: 34px; letter-spacing: .2em; color: var(--gold); margin: 0; text-shadow: 0 0 18px rgba(255, 217, 160, .6); }
   .stats { display: grid; grid-template-columns: 1fr auto; gap: 4px 28px; max-width: 320px; margin: 18px auto; text-align: left; font-family: var(--serif); font-size: 18px; color: var(--dim); }
   .stats span:nth-child(even) { color: var(--ink); text-align: right; }
+
+  /* ---------- Phones ---------- */
+  /* A long press or quick repeat taps on a button shouldn't select, call out or zoom. */
+  body { -webkit-touch-callout: none; }
+  button { touch-action: manipulation; }
+  #pulseBtn, #dashBtn { touch-action: none; }
+  /* While a panel is up, the play controls and guidance would show through its text. */
+  body:has(#overlay.dim) :is(#hint, #arrows, #beaconLabel, #stick, #pulseBtn, #dashBtn) { visibility: hidden; }
+  @media (pointer: coarse) {
+    /* Bigger places to tap, with the same look. */
+    #pauseBtn { position: relative; }
+    #pauseBtn::after { content: ''; position: absolute; inset: -6px; }
+    .link { display: inline-block; padding: 14px 10px; }
+  }
+  /* A phone on its side: little height, so the hint and the title card move apart. */
+  @media (orientation: landscape) and (max-height: 500px) {
+    #hint { top: calc(max(14px, env(safe-area-inset-top)) + 28px); max-width: calc(100vw - 300px); font-size: 17px; }
+    #card { padding-top: 90px; }
+    #cardName { font-size: 40px; }
+    #cardLine { font-size: 18px; }
+    body:has(#overlay.dim) #hud { visibility: hidden; }
+  }
 </style>
 </head>
 <body>

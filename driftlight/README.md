@@ -137,6 +137,7 @@ game and add a line here, so you can tell whether a change is live.
 
 | Version | What changed |
 | --- | --- |
+| 1.4.1 | Phone fixes: sound stops when you switch apps or lock the phone, menus no longer overlap the hint and buttons, bigger tap targets, room for notches |
 | 1.4 | Endless, a roguelite opened by finishing the twelve realms: generated depths, embers, doors, boons, events, starlight and the Constellation |
 | 1.3 | Swarm holds 12,000 light (was 9,000), shown in the HUD; a full or nearly full swarm takes only what fits and leaves the rest where it is |
 | 1.2 | Dash, shades, knells, chains, leaking stars, par times and star ratings |
