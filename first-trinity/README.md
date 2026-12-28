@@ -94,6 +94,15 @@ touch controls on phones/tablets.
   `touchstart`, so a capture-phase `touchend`/`pointerup`/`click` listener on
   the window asks again for every control — the ♪ button excepted, since
   starting the music there would let its own tap turn it straight back off.
+- Leaving the page (switching apps, locking the phone, changing tabs) suspends
+  the `AudioContext` and releases every held control, because the phone can
+  swallow the `touchend` and leave the player walking. Coming back resumes it.
+- Speeds are written in pixels per 60Hz frame and multiplied by `step` in
+  `update()`, so walking covers the same ground on a 120Hz phone or one held
+  to 30fps. Anything new that moves needs the same `* step`.
+- On touch screens the controls give way to the text: the D-pad hides wherever
+  it would cover a screen that doesn't use it (`updatePadVisibility()`), and
+  the dialog box stops short of the A button (`actCover()`).
 - A tune is `harm`, one chord per bar, plus `mel` as `[frequency, length in
   eighths]`. The two run on separate clocks, so **a tune's note lengths have to
   add up to `harm.length * 4`** or the melody drifts against the chords a

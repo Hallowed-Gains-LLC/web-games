@@ -6,7 +6,8 @@
 <title>First Trinity Oktoberfest — A Very Silly Pixel Fest</title>
 <style>
   html,body{margin:0;padding:0;background:#1b2431;height:100%;overflow:hidden;
-    font-family:monospace;-webkit-user-select:none;user-select:none;touch-action:none;}
+    font-family:monospace;-webkit-user-select:none;user-select:none;touch-action:none;
+    -webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;}
   #wrap{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;}
   body.portrait #wrap{align-items:flex-start;padding-top:calc(60px + env(safe-area-inset-top,0px));}
   canvas{image-rendering:pixelated;image-rendering:crisp-edges;background:#000;}
@@ -86,6 +87,14 @@ function fitCanvas(){
     CTX.imageSmoothingEnabled = false;   // canvas resize resets context state
   }
   document.body.classList.toggle('portrait', portrait);
+  if (portrait){
+    // Short screens (browser toolbars, notches) can't fit even the smallest
+    // view above the controls, so shrink the picture rather than overlap them.
+    const pad = getComputedStyle(document.getElementById('pad'));
+    const top = parseFloat(getComputedStyle(document.getElementById('wrap')).paddingTop) || 0;
+    const room = h - top - (parseFloat(pad.bottom)||0) - (parseFloat(pad.height)||0) - 4;
+    s = Math.min(s, room / VH);
+  }
   CVS.style.width  = (VW * s) + 'px';
   CVS.style.height = (VH * s) + 'px';
 }
@@ -223,6 +232,26 @@ function drawTextOutlined(str,x,y,scale,color,outline,align){
 }
 function drawTextShifted(s,x,y,sc,c,a){ drawText(s,x,y,sc,c,a); }
 
+/* How far the A button reaches in from the right of the picture, in canvas
+   pixels, so the dialog box can stop short of it (landscape phones). */
+function actCover(){
+  if (!isTouch) return 0;
+  const c = CVS.getBoundingClientRect(), a = document.getElementById('actBtn').getBoundingClientRect();
+  if (!a.width || !c.width || a.left >= c.right || a.top >= c.bottom) return 0;
+  return Math.ceil((c.right - a.left) * VW / c.width) + 4;
+}
+/* The d-pad does nothing on text and minigame screens, so where it would cover
+   the picture, hide it there. */
+function updatePadVisibility(){
+  if (!isTouch) return;
+  const pad = document.getElementById('pad');
+  const c = CVS.getBoundingClientRect(), p = pad.getBoundingClientRect();
+  const over = p.right > c.left && p.top < c.bottom;
+  const unused = state!=='play' && state!=='song' && state!=='title';
+  const want = over && unused ? 'hidden' : '';
+  if (pad.style.visibility !== want) pad.style.visibility = want;
+}
+
 /* ================================================================ INPUT */
 const keys = {};
 let interactPressed = false, anyKeyPressed = false;
@@ -307,7 +336,10 @@ function canvasPoint(e){
 }
 function linkAt(cx,cy){
   if (state==='qr'  && qrHit(cx,cy))  return QR_URL;
-  if (state==='win' && inRect(winLayout().hit,cx,cy)) return FB_URL;
+  if (state==='win'){
+    const h = winLayout().hit, m = isTouch ? 12 : 0;   // fingers need more than 14px
+    if (inRect({x:h.x-m, y:h.y-m, w:h.w+m*2, h:h.h+m*2}, cx, cy)) return FB_URL;
+  }
   return null;
 }
 CVS.addEventListener('click', e=>{
@@ -320,6 +352,19 @@ CVS.addEventListener('mousemove', e=>{
   const [cx,cy] = canvasPoint(e);
   const want = linkAt(cx,cy) ? 'pointer' : '';
   if (CVS.style.cursor !== want) CVS.style.cursor = want;
+});
+
+/* A call, app switch or lock screen can swallow the touchend/keyup, leaving the
+   player walking, and the music shouldn't play on from a background tab. */
+function releaseInput(){
+  for (const k in keys) keys[k] = false;
+  padState.u = padState.d = padState.l = padState.r = false;
+  for (const el of document.querySelectorAll('#pad .on, #actBtn.on')) el.classList.remove('on');
+}
+window.addEventListener('blur', releaseInput);
+document.addEventListener('visibilitychange', ()=>{
+  if (document.hidden){ releaseInput(); if (AC && AC.suspend) AC.suspend().catch(()=>{}); }
+  else if (AC && AC.resume) AC.resume().catch(()=>{});
 });
 
 function dirInput(){
@@ -963,7 +1008,8 @@ const DLG_ROWS = 3;    // lines the box shows at once
 const DLG_CPS  = 92;   // typewriter speed, characters per second
 /* VW changes at runtime (portrait phones drop to 360), so the box width has to
    be measured, not assumed - and an open box re-wraps if the phone rotates. */
-function dlgCols(){ return Math.floor((VW-52)/6); }
+function dlgRight(){ return Math.max(14, actCover()); }
+function dlgCols(){ return Math.floor((VW-38-dlgRight())/6); }
 
 function wrapPhrase(str, cols){
   const out = [];
@@ -1878,6 +1924,10 @@ function startWin(){
 let lastTime = 0, playT = 0;
 function update(dt){
   playT += dt;
+  if (toastT>0 && state!=='title') toastT -= dt;
+  // Speeds below are per 60Hz frame; scale them so 90/120Hz phones (and 30fps
+  // battery savers) move at the same pace. Ordinary 60Hz jitter snaps to 1.
+  const step = Math.abs(dt*60-1) < 0.2 ? 1 : dt*60;
   if (state==='title'){
     if (interactPressed || anyKeyPressed){ if(interactPressed||keys['Enter']){ state='play'; sfx('ok'); } }
     interactPressed = false; anyKeyPressed = false;
@@ -1908,7 +1958,7 @@ function update(dt){
   if (state==='song'){ updateSong(dt); return; }
   if (state==='win'){
     winState.t += dt;
-    updateConfetti(dt);
+    updateConfetti(step);
     if (winState.t>1.2 && interactPressed){ interactPressed=false; state='play'; }
     return;
   }
@@ -1918,7 +1968,7 @@ function update(dt){
   let moving = (dx!==0||dy!==0);
   if (moving){
     const sprinting = !!(keys['Shift'] || padState.run);
-    const sp = player.speed * (sprinting?1.7:1) * (dx!==0&&dy!==0 ? 0.72 : 1);
+    const sp = player.speed * (sprinting?1.7:1) * (dx!==0&&dy!==0 ? 0.72 : 1) * step;
     const nx = player.x + dx*sp, ny = player.y + dy*sp;
     if (!collides(nx, player.y)) player.x = nx;
     if (!collides(player.x, ny)) player.y = ny;
@@ -1980,7 +2030,7 @@ function update(dt){
       if (Math.random()<0.45){ n.vx=0; n.vy=0; }
     }
     if (n.vx||n.vy){
-      const nx=n.x+n.vx, ny=n.y+n.vy;
+      const nx=n.x+n.vx*step, ny=n.y+n.vy*step;
       const distH = Math.abs(nx-n.homeX), distV = Math.abs(ny-n.homeY);
       if (distH < n.wander*2 && !collides(nx,n.y)) n.x=nx; else n.vx*=-1;
       if (distV < n.wander && !collides(n.x,ny)) n.y=ny; else n.vy*=-1;
@@ -1995,7 +2045,7 @@ function update(dt){
     if (Math.random()<0.3){ dog.vx=0; dog.vy=0; }
     else { const a=rr(0,Math.PI*2); dog.vx=Math.cos(a)*0.3; dog.vy=Math.sin(a)*0.18; } }
   if (dog.vx||dog.vy){
-    const nx=clamp(dog.x+dog.vx, 18*TS, 44*TS), ny=clamp(dog.y+dog.vy, 30*TS, 43*TS);
+    const nx=clamp(dog.x+dog.vx*step, 18*TS, 44*TS), ny=clamp(dog.y+dog.vy*step, 30*TS, 43*TS);
     if (!collides(nx-2,dog.y-6)) dog.x=nx; else dog.vx*=-1;
     if (!collides(dog.x-2,ny-6)) dog.y=ny; else dog.vy*=-1;
     if (dog.vx!==0) dog.flip = dog.vx<0;
@@ -2004,19 +2054,19 @@ function update(dt){
 
   /* particles */
   for (const l of leaves){
-    l.t += dt; l.y += dt*14; l.x += Math.sin(l.t*2)*0.4;
+    l.t += dt; l.y += dt*14; l.x += Math.sin(l.t*2)*0.4*step;
     if (l.y > MH*TS){ l.y = -8; l.x = rr(0,MW*TS); }
   }
   if (musicOn && Math.random()<dt*3){
     notes.push({x:56.5*TS+rr(-20,20), y:37.5*TS+rr(-20,20), t:0});
   }
-  for (let i=notes.length-1;i>=0;i--){ const n=notes[i]; n.t+=dt; n.y-=dt*18; n.x+=Math.sin(n.t*5)*0.5; if(n.t>2)notes.splice(i,1); }
+  for (let i=notes.length-1;i>=0;i--){ const n=notes[i]; n.t+=dt; n.y-=dt*18; n.x+=Math.sin(n.t*5)*0.5*step; if(n.t>2)notes.splice(i,1); }
   if (Math.random()<dt*4) smoke.push({x:50.6*TS+rr(0,20), y:17.8*TS, t:0});
   for (let i=smoke.length-1;i>=0;i--){ const s=smoke[i]; s.t+=dt; s.y-=dt*12; if(s.t>1.6)smoke.splice(i,1); }
 }
 
-function updateConfetti(dt){
-  for (const c of confetti){ c.y += c.vy; c.x += c.vx + Math.sin((c.y+c.x)*0.05)*0.3; if (c.y>VH+8){ c.y=-8; c.x=rr(0,VW);} }
+function updateConfetti(step){
+  for (const c of confetti){ c.y += c.vy*step; c.x += (c.vx + Math.sin((c.y+c.x)*0.05)*0.3)*step; if (c.y>VH+8){ c.y=-8; c.x=rr(0,VW);} }
 }
 function updateAxe(dt){
   const a = axeState;
@@ -2181,7 +2231,6 @@ function draw(){
 
   /* toast */
   if (toastT>0){
-    toastT -= 1/60;
     const w = textW(toastMsg,1)+16;
     CTX.fillStyle='rgba(20,28,40,0.88)'; CTX.fillRect(VW/2-w/2, 28, w, 15);
     CTX.fillStyle='#e8d24a'; CTX.fillRect(VW/2-w/2, 28, w, 1); CTX.fillRect(VW/2-w/2, 42, w, 1);
@@ -2232,7 +2281,7 @@ function drawDialog(){
   /* box grows to fit the page and stays anchored at the bottom, so a one-line
      phrase gets a one-line box instead of a mostly empty one */
   const h = 34 + page.length*10, y = VH-12-h;
-  panel(14, y, VW-28, h, dialog.name);
+  panel(14, y, VW-14-dlgRight(), h, dialog.name);
   let rem = dialog.chars|0;                              // reveal runs across lines
   for (let i=0;i<page.length;i++){
     const n = Math.max(0, Math.min(page[i].length, rem));
@@ -2240,7 +2289,7 @@ function drawDialog(){
     rem -= page[i].length;
   }
   if ((dialog.chars|0) >= pageLen(page) && (playT*2|0)%2===0)
-    drawText(isTouch?'TAP A':'E', isTouch?VW/2:VW-52, y+20+page.length*10+2, 1, '#e8d24a',
+    drawText(isTouch?'TAP A':'E', isTouch?(14+VW-dlgRight())/2:VW-52, y+20+page.length*10+2, 1, '#e8d24a',
              isTouch?'center':undefined);
 }
 
@@ -2608,6 +2657,7 @@ function frame(t){
   const dt = Math.min(0.05, (t-lastTime)/1000 || 0.016);
   lastTime = t;
   update(dt);
+  updatePadVisibility();
   draw();
   interactPressed = false;
   requestAnimationFrame(frame);
